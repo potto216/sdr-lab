@@ -1,6 +1,6 @@
-# Ubuntu VM SDR Setup Guide
+# Ubuntu SDR Setup Guide
 
-This document describes how to set up an Ubuntu machine with SSH, Python, SDR utilities. It incorporates specific example commands from a setup session.
+This document describes how to set up an Ubuntu machine with SSH, Python tooling, SoapySDR, SDR hardware drivers, and SoapyRemote. It preserves specific example commands from an initial setup session, so treat paths and device-specific commands as starting points to verify on the target machine.
 
 ## Prerequisites
 - Ubuntu 24.04
@@ -55,7 +55,7 @@ sudo apt install vim
 ```
 
 ## 3. Python Environment with uv
-Install dependencies and pyenv to manage Python versions:
+Install `uv` to manage Python versions and virtual environments:
 ```bash
 # In Linux
 curl -LsSf https://astral.sh/uv/install.sh | sh
@@ -96,7 +96,6 @@ sudo ldconfig
 # Verify SoapySDR installation
 SoapySDRUtil --info
 ```
-``
 
 ### 5.2 RTL SDR Driver Setup
 ```bash
@@ -188,16 +187,16 @@ sudo ldconfig
 #### 5.5.5. Verify HackRF Driver in SoapySDR
 ```bash
 SoapySDRUtil --probe="driver=hackrf"
-*(Refer to previous sections for HackRF and SoapyHackRF installation.)*
 ```
 
-## 5.5.6. [Install SoapyRemote](https://github.com/pothosware/SoapyRemote/wiki)
+### 5.6 Install SoapyRemote
 
 ```bash
 sudo apt-get install avahi-daemon libavahi-client-dev
 ```
 
-## Building Soapy Remote
+## 6. Build SoapyRemote
+
 The CMake build system will locate SoapySDR development files on your system. The plugin module and SoapySDRServer application will be built and installed into the SoapySDR modules directory and bin/ directory (respectively). The SoapyRemote project must be installed on both the remote and local system.
 
 ```bash
@@ -208,9 +207,12 @@ cd build
 cmake ..
 make
 sudo make install
-```
-SoapySDRServer --bind
 
+# Optional foreground smoke test
+SoapySDRServer --bind
+```
+
+For service management, localhost binding, and local remote-device verification, continue with [soapyremote-plan.md](soapyremote-plan.md).
 
 ## Appendix: Key Driver Commands
 ```bash

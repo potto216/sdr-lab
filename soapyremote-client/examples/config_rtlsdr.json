@@ -18,5 +18,5 @@
     "sample_format": "cf32_le",
     "strict_interrupt": false
   },
-  "logging": { "level": "info", "destination": "file", "file_path": "rtlsdr.log" }
+  "logging": { "level": "info", "destination": "file", "file_path": "log/rtlsdr.log" }
 }
