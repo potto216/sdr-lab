@@ -1,0 +1,22 @@
+{
+  "server": { "host": "127.0.0.1", "port": 55132, "remote": null },
+  "sdr": { "driver": "rtlsdr", "serial": null, "channel": 0 },
+  "rf": {
+    "frequency_hz": 100000000.0,
+    "sample_rate_hz": 1024000.0,
+    "bandwidth_hz": null,
+    "antenna": null,
+    "automatic_gain": true,
+    "gain_db": null,
+    "gains": {}
+  },
+  "stream": { "transport": "udp", "wire_format": "CS16", "window_bytes": 33554432 },
+  "capture": {
+    "duration_seconds": 5,
+    "output_dir": "captures",
+    "basename": null,
+    "sample_format": "cf32_le",
+    "strict_interrupt": false
+  },
+  "logging": { "level": "info", "destination": "file", "file_path": "rtlsdr.log" }
+}

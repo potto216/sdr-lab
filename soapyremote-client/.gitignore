@@ -1,0 +1,5 @@
+/target/
+/captures/
+/log/
+*.sigmf-data
+*.sigmf-meta

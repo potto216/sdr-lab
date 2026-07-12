@@ -1,0 +1,30 @@
+[package]
+name = "soapyremote-client"
+version = "0.1.0"
+edition = "2024"
+description = "Command-line SoapyRemote SDR client with SigMF capture output"
+license = "MIT"
+
+[features]
+default = ["simulated"]
+simulated = []
+real-soapysdr = ["dep:soapysdr", "dep:num-complex"]
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+clap = { version = "4", features = ["derive", "env"] }
+ctrlc = "3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-appender = "0.2"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+num-complex = { version = "0.4", optional = true }
+soapysdr = { version = "0.5.1", optional = true }
+
+[dev-dependencies]
+assert_cmd = "2"
+predicates = "3"
+tempfile = "3"

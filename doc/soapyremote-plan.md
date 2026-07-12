@@ -95,6 +95,7 @@ Test each installed driver individually:
 ```bash
 SoapySDRUtil --find="driver=rtlsdr"
 SoapySDRUtil --find="driver=airspy"
+SoapySDRUtil --find="driver=airspyhf"
 SoapySDRUtil --find="driver=hackrf"
 ```
 
@@ -103,6 +104,7 @@ Probe each connected device:
 ```bash
 SoapySDRUtil --probe="driver=rtlsdr"
 SoapySDRUtil --probe="driver=airspy"
+SoapySDRUtil --probe="driver=airspyhf"
 SoapySDRUtil --probe="driver=hackrf"
 ```
 
